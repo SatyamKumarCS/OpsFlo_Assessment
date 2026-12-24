@@ -4,8 +4,9 @@ import streamlit as st
 from dotenv import load_dotenv
 from openai import OpenAIError
 
-from rag.assistant import MAX_QUESTION_CHARS, Assistant, without_citations
-from rag.store import ROOT
+from rag.assistant import INDEX_DIR, MAX_QUESTION_CHARS, Assistant, without_citations
+from rag.chunking import load_chunks
+from rag.store import ROOT, Embedder, VectorStore
 
 EXAMPLES = [
     "How does oil analysis detect bearing wear?",
@@ -20,6 +21,9 @@ st.set_page_config(page_title="Maintenance Assistant")
 
 @st.cache_resource
 def get_assistant() -> Assistant:
+    # A fresh deployment has no index, because index/ is not in git.
+    if not (INDEX_DIR / "faiss.index").exists():
+        VectorStore.build(load_chunks(ROOT / "documents"), Embedder()).save(INDEX_DIR)
     return Assistant.from_env()
 
 
