@@ -10,7 +10,7 @@ Needs Python 3.11 or later and an API key for an LLM provider.
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r ../requirements.txt
 cp .env.example .env    # then add your Groq key
 ```
 
