@@ -59,8 +59,8 @@ TOOLS = [
                     "category": {"type": "string", "enum": list(db.CATEGORIES)},
                     "priority": {"type": "string", "enum": list(db.PRIORITIES)},
                     "equipment_id": {
-                        "type": "string",
-                        "description": "Machine identifier, or empty if none is named.",
+                        "type": ["string", "null"],
+                        "description": "Machine identifier, or null if none is named.",
                     },
                     "reasoning": {
                         "type": "string",
